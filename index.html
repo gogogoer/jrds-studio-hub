@@ -144,7 +144,7 @@ details.nf>summary{font-weight:700;cursor:pointer;font-size:16px}details.nf[open
 .mrow .e .em2{font-size:26px;line-height:1}.g3 .mrow .e .em2{font-size:28px}
 .av svg{display:block;width:100%;height:100%;border-radius:50%}.av:has(svg){background:none!important;overflow:hidden;padding:0}.mono.lgo{background:var(--lime)!important}.mono.lgo svg{width:62%;height:62%}
 body{padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}#stage:not(.two) .frame{border-radius:0;border-width:0;box-shadow:none}@media(min-width:900px){.pic:not(.s){height:260px}}
-</style>
+@media(max-width:520px){.mrow:has(.tg2){flex-wrap:wrap;row-gap:8px}.mrow .tg2{flex:1 1 100%;text-align:left;margin-left:58px}}</style>
 <script>
 (function(){var th="light";try{var s=localStorage.getItem("jrds-theme");if(s=="dark"||s=="light")th=s;else if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)th="dark"}catch(e){}document.documentElement.setAttribute("data-theme",th);var st="a";try{var q=localStorage.getItem("jrds-style");if(/^[abc]$/.test(q))st=q}catch(e){}document.documentElement.setAttribute("data-style",st)})();
 </script>
@@ -243,7 +243,7 @@ cat:[{n:{id:"Kursi Lounge LC-02",en:"Lounge Chair LC-02"},ic:"chair",d:"62×70×
 let UNDO=null,DB=loadDB(),VW=[],MODE=1,bc=null,TM={};
 const PJ0=PJ.slice();function syncPJ(){PJ.length=PJ0.length;(DB.pjx||[]).forEach(n=>PJ.push(n))}syncPJ();
 const df=e=>e-DB.today,clock=()=>new Date().toTimeString().slice(0,5);
-const stt=e=>{const v=df(e);return v<0?["r",t("lt")+" "+(-v)+" "+t("d")]:v<=2?["a",v?v+" "+t("d")+" "+t("lf"):t("td")]:["g",lab(e)]};
+const stt=e=>{const v=df(e),dy=(LANG&&Math.abs(v)==1)?"day":t("d");return v<0?["r",t("lt")+" "+(-v)+" "+dy]:v<=2?["a",v?v+" "+dy+" "+t("lf"):t("td")]:["g",lab(e)]};
 const dot=c=>`<span class="dot ${c}"></span>`;
 const row=(a,b,o)=>`${o?`<button class="row" ${o}>`:`<div class="row">`}<div>${a}</div>${b?`<div class="rr">${b}</div>`:""}${o?"</button>":"</div>"}`;
 const tag=(k,c)=>`<span class="tag ${c||""}">${t(k)}</span>`;
@@ -283,11 +283,11 @@ const osel=k=>`<select data-f="${k}"><option>Dewi</option><option>Komang</option
 const dsel=(k,n)=>`<input type="date" data-f="${k}" value="${iso(n)}">`;
 const sysm=(role,k,xtra)=>sy(role,`${RL[role].n} ${T[k][0]}${xtra||""}`,`${RL[role].n} ${T[k][1]}${xtra||""}`,clock());
 const lg=(v,k,xx,go)=>DB.log.unshift({f:v.role,k,x:xx||"",d:DB.today,t:clock(),go:go||null});
-function remind(){const add=(key,to,m,go)=>{to=to.filter(r=>RL[r]&&!(DB.pref&&DB.pref[r]&&DB.pref[r].rem===0));if(to.length&&!DB.rem[key]){DB.rem[key]=1;DB.notes.unshift({id:uid(),to,m:"⏰ "+m,r:{},th:null,go:go||null})}},T0=DB.today;
-DB.tasks.forEach(a=>{if(!a.done&&df(a.e)<=2){const to=["JR","Putu"];if(RL[a.o])to.push(a.o);add("t"+a.id+"@"+T0,to,t("rmT")+": "+x(a.t)+" · "+stt(a.e)[1],["sc","tasks"])}});
-DB.inv.forEach(a=>{if(a.st!="pdt"&&df(a.due)<=5)add("i"+a.id+"@"+T0,["JR","Putu"],t("rmI")+": "+a.c+" "+rp(a.amt)+" · "+stt(a.due)[1],["dt","inv",a.id])});
-DB.cont.forEach(a=>{if(df(a.end)<=30)add("c"+a.id,["JR","Putu"],t("rmC")+": "+a.c+" · "+lab(a.end),["dt","cont",a.id])});
-DB.meet.forEach(m=>{if(m.dn==T0+1)add("m"+m.id+"@"+T0,m.who,t("rmM")+": "+x(m.title)+" · "+m.time,["mtg",m.id])})}
+function remind(){const bi=f=>{const L=LANG;LANG=0;const a=f();LANG=1;const b=f();LANG=L;return{id:"⏰ "+a,en:"⏰ "+b}},add=(key,to,m,go)=>{to=to.filter(r=>RL[r]&&!(DB.pref&&DB.pref[r]&&DB.pref[r].rem===0));if(to.length&&!DB.rem[key]){DB.rem[key]=1;DB.notes.unshift({id:uid(),to,m:bi(m),r:{},th:null,go:go||null})}},T0=DB.today;
+DB.tasks.forEach(a=>{if(!a.done&&df(a.e)<=2){const to=["JR","Putu"];if(RL[a.o])to.push(a.o);add("t"+a.id+"@"+T0,to,()=>t("rmT")+": "+x(a.t)+" · "+stt(a.e)[1],["sc","tasks"])}});
+DB.inv.forEach(a=>{if(a.st!="pdt"&&df(a.due)<=5)add("i"+a.id+"@"+T0,["JR","Putu"],()=>t("rmI")+": "+a.c+" "+rp(a.amt)+" · "+stt(a.due)[1],["dt","inv",a.id])});
+DB.cont.forEach(a=>{if(df(a.end)<=30)add("c"+a.id,["JR","Putu"],()=>t("rmC")+": "+a.c+" · "+lab(a.end),["dt","cont",a.id])});
+DB.meet.forEach(m=>{if(m.dn==T0+1)add("m"+m.id+"@"+T0,m.who,()=>t("rmM")+": "+x(m.title)+" · "+m.time,["mtg",m.id])})}
 const unreadNotes=v=>DB.notes.filter(n=>n.to.includes(v.role)&&!n.r[v.role]).length;
 function undoToast(v,m){const e=$("ft"+v.i);if(!e)return;e.innerHTML=`🗑 ${E(m)} <button class="ub" onclick="A(${v.i},'undo')">${t("undo")}</button>`;e.className="ft on u";clearTimeout(TM[v.i]);TM[v.i]=setTimeout(()=>{e.className="ft";UNDO=null},9000)}
 function toastIn(v,m){const e=$("ft"+v.i);if(!e)return;e.textContent=m;e.className="ft on";clearTimeout(TM[v.i]);TM[v.i]=setTimeout(()=>{e.className="ft"},3200)}
@@ -355,8 +355,8 @@ function demoDraw(){let e=$("demo");if(!e){e=document.createElement("div");e.id=
 function demoNext(){DM.i++;const S=DM.steps||[];if(DM.i>=S.length){demoStop();return}try{S[DM.i][1](VW[DM.vi||0])}catch(e){console.error(e)}demoDraw()}
 function demoStop(){DM.i=-1;demoDraw()}
 function aclOff(r,s){return !!((DB.acl||{})[r+"|"+s])}
-function loadDB(){try{const q=localStorage.getItem("jrds-db-v12");if(q){const d=JSON.parse(q);if(d&&d.th&&d.stg&&d.boq&&d.bst)return d}}catch(e){}return SEED()}
-function saveDB(){try{localStorage.setItem("jrds-db-v12",JSON.stringify(DB))}catch(e){}}
+function loadDB(){try{const q=localStorage.getItem("jrds-db-v13");if(q){const d=JSON.parse(q);if(d&&d.th&&d.stg&&d.boq&&d.bst)return d}}catch(e){}return SEED()}
+function saveDB(){try{localStorage.setItem("jrds-db-v13",JSON.stringify(DB))}catch(e){}}
 function sync(post){saveDB();VW.forEach(render);if(post!==false&&bc)try{bc.postMessage(JSON.stringify(DB))}catch(e){}}
 function notify(to,m,v,th,go){to=to.filter((r,i)=>r!==v.role&&to.indexOf(r)==i&&RL[r]);if(to.length)DB.notes.unshift({id:uid(),to,m,r:{},th:th||null,go:go||null});sync();VW.forEach(w=>{if(w!==v&&to.includes(w.role))toastIn(w,"🔔 "+m)});toastIn(v,"✓ "+t("sent"))}
 function A(i,fn,...a){ACT[fn](VW[i],...a)}
@@ -364,7 +364,7 @@ const ALLR=Object.keys(RL).filter(r=>r!="Admin");
 const canBack=v=>!!(v.gs||v.nw||v.th||v.mt||v.pj||(v.tab=="menu"&&v.sc));
 const hd=(v,title,help)=>`${canBack(v)?`<button class="bk" ${oc(v,"bk")}>${t("back")}</button>`:""}<h2>${title}</h2>${help?`<div class="help">${help}</div>`:""}`;
 function sheet(v){const r=RL[v.role];if(!r)return"";if(v.cf)return cfSheet(v);if(v.gd)return gdSheet(v);if(v.ca)return caSheet(v);if(v.dt)return dtSheet(v);
-if(v.pn){const ns=DB.notes.filter(n=>n.to.includes(v.role)).slice(0,15);return`<div ${oc(v,"cls")}><div onclick="event.stopPropagation()"><h3>${t("notif")}<button class="x" ${oc(v,"cls")}>✕</button></h3>${ns.length?ns.map(n=>row((((v.nu||[]).includes(n.id))?`<span class="nd"></span>`:"")+E(n.m),(n.th||n.go)?"›":"",(n.th||n.go)?oc(v,"openNote",n.id):"")).join(""):`<div class="mut">${t("no")}</div>`}</div></div>`}
+if(v.pn){const ns=DB.notes.filter(n=>n.to.includes(v.role)).slice(0,15);return`<div ${oc(v,"cls")}><div onclick="event.stopPropagation()"><h3>${t("notif")}<button class="x" ${oc(v,"cls")}>✕</button></h3>${ns.length?ns.map(n=>row((((v.nu||[]).includes(n.id))?`<span class="nd"></span>`:"")+E(x(n.m)),(n.th||n.go)?"›":"",(n.th||n.go)?oc(v,"openNote",n.id):"")).join(""):`<div class="mut">${t("no")}</div>`}</div></div>`}
 if(v.am)return`<div ${oc(v,"cls")}><div onclick="event.stopPropagation()"><h3>${t("acc")}<button class="x" ${oc(v,"cls")}>✕</button></h3><div class="mut" style="margin-bottom:8px">${t("cm")}</div>${DB.users.filter(u=>u.s=="on").map(u=>`<button class="mrow" ${oc(v,"login",u.r)}><span class="av">${avs(u.n)||RL[u.r].i}</span><div><b>${E(u.n)}</b><small>${RL[u.r].role}</small></div></button>`).join("")}<button class="mrow" ${oc(v,"theme")}><span class="e">${THEME=="dark"?"🌙":"☀️"}</span><div><b>${t("thl")}</b><small>${t(THEME=="dark"?"mdk":"mlt")}</small></div><i>›</i></button>${TOOLS?`<div class="mut" style="margin:14px 0 8px">${t("styl")}</div><div class="pills">${[["a","sa"],["b","sb"],["c","sc2"]].map(z=>`<button class="${document.documentElement.getAttribute("data-style")==z[0]?"on":""}" ${oc(v,"sty",z[0])}>${t(z[1])}</button>`).join("")}</div>`:""}<button class="mrow" ${oc(v,"lang")}><span class="e">🌐</span><div><b>${t("lng")}</b><small>${LANG?"English":"Indonesia"}</small></div><i>›</i></button><button class="mrow" ${oc(v,"guide")}><span class="e">ℹ️</span><div><b>${t("gdt2")}</b></div><i>›</i></button><button class="mrow" ${oc(v,"remtog")}><span class="e">⏰</span><div><b>${t("remt")}</b><small>${(DB.pref&&DB.pref[v.role]&&DB.pref[v.role].rem===0)?t("off"):t("on")}</small></div><i>›</i></button><button class="mrow" ${oc(v,"big")}><span class="e">🔠</span><div><b>${t("bigt")}</b><small>${document.documentElement.classList.contains("big")?t("on"):t("off")}</small></div><i>›</i></button>${TOOLS?`<div class="mut" style="margin:14px 0 8px">${t("dmt")}</div><button class="mrow" ${oc(v,"mode",MODE==2?1:2)}><span class="e">🖥️</span><div><b>${t(MODE==2?"mdl1":"mdl")}</b></div><i>›</i></button><div class="row"><div><b>📅 ${full(DB.today,1)}</b><div class="mut">${t("jd")}</div></div><div class="rr"><button class="btn s o" ${oc(v,"dday",-1)}>‹</button> <button class="btn s o" ${oc(v,"dday",0)}>↺</button> <button class="btn s" ${oc(v,"dday",1)}>›</button></div></div><button class="mrow" ${oc(v,"reset")}><span class="e">↺</span><div><b>${t("rs2")}</b><small>${t("rsd")}</small></div></button>`:""}<button class="btn o big" ${oc(v,"logout")}>🚪 ${t("out")}</button></div></div>`;return""}
 function header(v){const r=RL[v.role],u=unreadNotes(v),dtb=r.tabs.includes("cal");return`<b class="hb${dtb?" hd2":""}">Studio Hub</b>${dtb?`<button class="dtb" ${oc(v,"today")}>📅 ${WL[LANG][dd(DB.today).getDay()].slice(0,3)}, ${lab(DB.today)}</button>`:""}<button class="ib" ${oc(v,"srch")} aria-label="${t("srchall")}">🔍</button><button class="ib" ${oc(v,"theme")} aria-label="${t("tth")}">${THEME=="dark"?"☀️":"🌙"}</button>${TOOLS?`<button class="ib" ${oc(v,"styn")} aria-label="${t("styl")}">🎨</button>`:""}<button class="ib" ${oc(v,"bell")} aria-label="${t("notif")}">🔔${u?`<span class="bd">${u}</span>`:""}</button><button class="av" ${oc(v,"acc")} aria-label="${t("acc")}">${avs(r.n)||r.i}</button>`}
 const LOGO=`<svg viewBox="0 0 48 48" aria-label="JRDS"><path d="M7 21L24 6l17 15" fill="none" stroke="#1d1d1f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M29 22v12c0 5-3.5 7.5-8 7.5-3.200 0-5.500-1.300-6.800-3.500" fill="none" stroke="#1d1d1f" stroke-width="4.500" stroke-linecap="round"/></svg>`;
